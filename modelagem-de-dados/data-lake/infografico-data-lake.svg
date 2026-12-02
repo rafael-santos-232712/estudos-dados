@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" width="1200" height="1800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0d1f35"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c8922a"/>
+      <stop offset="100%" stop-color="#e8b84b"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a4a7a"/>
+      <stop offset="100%" stop-color="#2a6aaa"/>
+    </linearGradient>
+    <linearGradient id="bronzeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b3a2a"/>
+      <stop offset="100%" stop-color="#9b5a3a"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a4a7a"/>
+      <stop offset="100%" stop-color="#2a6aaa"/>
+    </linearGradient>
+    <linearGradient id="goldLayerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a5a1a"/>
+      <stop offset="100%" stop-color="#c8922a"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1800" fill="url(#bgGrad)"/>
+
+  <!-- Grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="1800" fill="url(#grid)"/>
+
+  <!-- ─── HEADER ─── -->
+  <!-- Foto de perfil -->
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="1105" cy="70" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="1105" cy="70" r="52" fill="none" stroke="#c8922a" stroke-width="2.5" opacity="0.8"/>
+  <image href="data:image/jpeg;base64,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" x="1057" y="22" width="96" height="96" clip-path="url(#circleClip)" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="0" y="0" width="1200" height="140" fill="rgba(0,0,0,0.4)"/>
+  <rect x="0" y="138" width="1200" height="2" fill="url(#goldGrad)" opacity="0.6"/>
+
+  <!-- Decorative accent lines -->
+  <rect x="60" y="28" width="3" height="80" fill="#c8922a" opacity="0.7"/>
+  <rect x="72" y="28" width="1" height="80" fill="#c8922a" opacity="0.3"/>
+
+  <text x="92" y="58" font-family="Georgia, serif" font-size="11" fill="#c8922a" letter-spacing="4" opacity="0.8">GUIA DE ARQUITETURA DE DADOS</text>
+  <text x="92" y="100" font-family="Georgia, serif" font-size="42" font-weight="bold" fill="white">MODELAGEM DE DADOS</text>
+  <text x="92" y="130" font-family="Georgia, serif" font-size="26" fill="#c8922a" font-style="italic">para um Data Lake</text>
+
+  <text x="1140" y="85" font-family="monospace" font-size="11" fill="rgba(255,255,255,0.25)" text-anchor="end" letter-spacing="2">VOL.01 · 2026</text>
+  <text x="1140" y="105" font-family="monospace" font-size="11" fill="rgba(200,146,42,0.5)" text-anchor="end" letter-spacing="1">Rafael Rodrigues dos Santos</text>
+
+  <!-- ─── SECTION 1: O QUE É ─── -->
+  <rect x="60" y="165" width="3" height="24" fill="#c8922a"/>
+  <text x="74" y="183" font-family="monospace" font-size="11" fill="#c8922a" letter-spacing="3">O QUE É UM DATA LAKE?</text>
+
+  <!-- Definition box -->
+  <rect x="60" y="196" width="1080" height="76" rx="4" fill="rgba(26,74,122,0.25)" stroke="rgba(26,74,122,0.5)" stroke-width="1"/>
+  <text x="88" y="226" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.9)">Repositório centralizado que armazena dados em seu formato nativo — estruturados, semiestruturados e não</text>
+  <text x="88" y="248" font-family="Georgia, serif" font-size="15" fill="rgba(255,255,255,0.9)">estruturados — em escala ilimitada. Aplica schema na leitura (schema-on-read), não na escrita.</text>
+
+  <!-- DL vs DW comparison -->
+  <rect x="60" y="286" width="516" height="108" rx="4" fill="rgba(200,146,42,0.1)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <text x="88" y="312" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#c8922a">DATA LAKE</text>
+  <text x="88" y="334" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Schema-on-read · Dados brutos e processados</text>
+  <text x="88" y="354" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Armazenamento barato · Alta velocidade de ingestão</text>
+  <text x="88" y="374" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Cientistas de dados + Engenheiros</text>
+
+  <rect x="624" y="286" width="516" height="108" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="652" y="312" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="rgba(255,255,255,0.5)">DATA WAREHOUSE</text>
+  <text x="652" y="334" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.5)">—  Schema-on-write · Apenas dados estruturados</text>
+  <text x="652" y="354" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.5)">—  Custo alto · Ingestão controlada</text>
+  <text x="652" y="374" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.5)">—  Analistas de negócio</text>
+
+  <!-- ─── SECTION 2: ARQUITETURA ─── -->
+  <rect x="60" y="416" width="3" height="24" fill="#c8922a"/>
+  <text x="74" y="434" font-family="monospace" font-size="11" fill="#c8922a" letter-spacing="3">ARQUITETURA MEDALLION — 3 ZONAS</text>
+
+  <!-- SOURCES -->
+  <rect x="60" y="454" width="1080" height="50" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="96" y="478" font-family="monospace" font-size="10" fill="rgba(255,255,255,0.4)" letter-spacing="2">FONTES DE DADOS</text>
+  <text x="220" y="482" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.6)">Bancos Relacionais</text>
+  <text x="390" y="482" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.6)">APIs / Streams</text>
+  <text x="540" y="482" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.6)">IoT / Logs</text>
+  <text x="665" y="482" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.6)">Arquivos Flat</text>
+  <text x="810" y="482" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.6)">SaaS / ERP / CRM</text>
+
+  <!-- Arrow down -->
+  <line x1="600" y1="504" x2="600" y2="524" stroke="rgba(200,146,42,0.5)" stroke-width="2"/>
+  <polygon points="594,520 606,520 600,530" fill="rgba(200,146,42,0.5)"/>
+
+  <!-- BRONZE LAYER -->
+  <rect x="60" y="534" width="1080" height="90" rx="3" fill="url(#bronzeGrad)" opacity="0.85" filter="url(#shadow)"/>
+  <rect x="60" y="534" width="140" height="90" rx="3" fill="rgba(0,0,0,0.2)"/>
+  <text x="130" y="572" font-family="monospace" font-size="11" fill="#c8922a" font-weight="bold" text-anchor="middle" letter-spacing="1">ZONA 01</text>
+  <text x="130" y="590" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">BRONZE</text>
+  <text x="222" y="562" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="white">Raw Layer</text>
+  <text x="222" y="582" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.8)">Dados brutos · Imutável · Particionado por data · Schema mínimo</text>
+  <text x="222" y="602" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.8)">Formato original (JSON, CSV, Avro) · Retenção longa (7+ anos) · Acesso restrito</text>
+
+  <!-- Arrow -->
+  <line x1="600" y1="624" x2="600" y2="644" stroke="rgba(200,146,42,0.5)" stroke-width="2"/>
+  <polygon points="594,640 606,640 600,650" fill="rgba(200,146,42,0.5)"/>
+  <rect x="520" y="624" width="160" height="22" rx="2" fill="rgba(200,146,42,0.15)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <text x="600" y="639" font-family="monospace" font-size="9" fill="#c8922a" text-anchor="middle" letter-spacing="1">LIMPEZA + VALIDAÇÃO</text>
+
+  <!-- SILVER LAYER -->
+  <rect x="60" y="654" width="1080" height="90" rx="3" fill="url(#silverGrad)" opacity="0.85" filter="url(#shadow)"/>
+  <rect x="60" y="654" width="140" height="90" rx="3" fill="rgba(0,0,0,0.2)"/>
+  <text x="130" y="692" font-family="monospace" font-size="11" fill="#c8922a" font-weight="bold" text-anchor="middle" letter-spacing="1">ZONA 02</text>
+  <text x="130" y="710" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">SILVER</text>
+  <text x="222" y="682" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="white">Trusted Layer</text>
+  <text x="222" y="702" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.8)">Dados validados · Deduplicados · Schema explícito · Formato Parquet / Delta Lake</text>
+  <text x="222" y="722" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.8)">Tipagem correta · Catalogado · Acesso para engenheiros e analistas sênior</text>
+
+  <!-- Arrow -->
+  <line x1="600" y1="744" x2="600" y2="764" stroke="rgba(200,146,42,0.5)" stroke-width="2"/>
+  <polygon points="594,760 606,760 600,770" fill="rgba(200,146,42,0.5)"/>
+  <rect x="480" y="744" width="240" height="22" rx="2" fill="rgba(200,146,42,0.15)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <text x="600" y="759" font-family="monospace" font-size="9" fill="#c8922a" text-anchor="middle" letter-spacing="1">MODELAGEM DIMENSIONAL / AGREGAÇÃO</text>
+
+  <!-- GOLD LAYER -->
+  <rect x="60" y="774" width="1080" height="90" rx="3" fill="url(#goldLayerGrad)" opacity="0.9" filter="url(#shadow)"/>
+  <rect x="60" y="774" width="140" height="90" rx="3" fill="rgba(0,0,0,0.2)"/>
+  <text x="130" y="812" font-family="monospace" font-size="11" fill="white" font-weight="bold" text-anchor="middle" letter-spacing="1">ZONA 03</text>
+  <text x="130" y="830" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">GOLD</text>
+  <text x="222" y="802" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="white">Curated Layer</text>
+  <text x="222" y="822" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.9)">Star Schema ou OBT · Métricas pré-calculadas · SLA definido · Pronto para BI</text>
+  <text x="222" y="842" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.9)">Acesso amplo: analistas, gestores, ML engineers · Dashboards · Reports · APIs</text>
+
+  <!-- ─── SECTION 3: PIPELINE ─── -->
+  <rect x="60" y="886" width="3" height="24" fill="#c8922a"/>
+  <text x="74" y="904" font-family="monospace" font-size="11" fill="#c8922a" letter-spacing="3">PIPELINE DE MODELAGEM — 6 ETAPAS</text>
+
+  <!-- Step blocks -->
+  <!-- Step 01 -->
+  <rect x="60" y="920" width="340" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <rect x="60" y="920" width="50" height="100" rx="3" fill="rgba(200,146,42,0.15)"/>
+  <text x="85" y="975" font-family="monospace" font-size="18" font-weight="bold" fill="#c8922a" text-anchor="middle">01</text>
+  <text x="122" y="948" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Levantamento de Requisitos</text>
+  <text x="122" y="966" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Mapear fontes, volumes, SLAs</text>
+  <text x="122" y="983" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">e casos de uso analítico.</text>
+  <text x="122" y="1000" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Definir Data Dictionary.</text>
+
+  <!-- Connector arrow -->
+  <line x1="400" y1="970" x2="430" y2="970" stroke="rgba(200,146,42,0.4)" stroke-width="2"/>
+  <polygon points="426,964 438,970 426,976" fill="rgba(200,146,42,0.4)"/>
+
+  <!-- Step 02 -->
+  <rect x="440" y="920" width="340" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <rect x="440" y="920" width="50" height="100" rx="3" fill="rgba(200,146,42,0.15)"/>
+  <text x="465" y="975" font-family="monospace" font-size="18" font-weight="bold" fill="#c8922a" text-anchor="middle">02</text>
+  <text x="502" y="948" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Design da Raw Layer</text>
+  <text x="502" y="966" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Conectores de ingestão,</text>
+  <text x="502" y="983" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">estrutura de diretórios e</text>
+  <text x="502" y="1000" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">particionamento. Idempotência.</text>
+
+  <!-- Connector arrow -->
+  <line x1="780" y1="970" x2="810" y2="970" stroke="rgba(200,146,42,0.4)" stroke-width="2"/>
+  <polygon points="806,964 818,970 806,976" fill="rgba(200,146,42,0.4)"/>
+
+  <!-- Step 03 -->
+  <rect x="820" y="920" width="320" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.3)" stroke-width="1"/>
+  <rect x="820" y="920" width="50" height="100" rx="3" fill="rgba(200,146,42,0.15)"/>
+  <text x="845" y="975" font-family="monospace" font-size="18" font-weight="bold" fill="#c8922a" text-anchor="middle">03</text>
+  <text x="882" y="948" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Qualidade e Limpeza</text>
+  <text x="882" y="966" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Data Quality checks:</text>
+  <text x="882" y="983" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">completude, unicidade,</text>
+  <text x="882" y="1000" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">validade, consistência.</text>
+
+  <!-- Connecting lines down and across to row 2 -->
+  <!-- Step 04 -->
+  <rect x="60" y="1042" width="340" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(26,74,122,0.5)" stroke-width="1"/>
+  <rect x="60" y="1042" width="50" height="100" rx="3" fill="rgba(26,74,122,0.3)"/>
+  <text x="85" y="1097" font-family="monospace" font-size="18" font-weight="bold" fill="#6aacee" text-anchor="middle">04</text>
+  <text x="122" y="1070" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Modelagem Dimensional</text>
+  <text x="122" y="1088" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Star Schema ou OBT.</text>
+  <text x="122" y="1105" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Granularidade da fato.</text>
+  <text x="122" y="1122" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Hierarquias de dimensão.</text>
+
+  <line x1="400" y1="1092" x2="430" y2="1092" stroke="rgba(26,74,122,0.5)" stroke-width="2"/>
+  <polygon points="426,1086 438,1092 426,1098" fill="rgba(26,74,122,0.5)"/>
+
+  <!-- Step 05 -->
+  <rect x="440" y="1042" width="340" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(26,74,122,0.5)" stroke-width="1"/>
+  <rect x="440" y="1042" width="50" height="100" rx="3" fill="rgba(26,74,122,0.3)"/>
+  <text x="465" y="1097" font-family="monospace" font-size="18" font-weight="bold" fill="#6aacee" text-anchor="middle">05</text>
+  <text x="502" y="1070" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Catalogação e Governança</text>
+  <text x="502" y="1088" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Catálogo, owners, PII,</text>
+  <text x="502" y="1105" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">políticas de acesso e</text>
+  <text x="502" y="1122" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">lineage de colunas.</text>
+
+  <line x1="780" y1="1092" x2="810" y2="1092" stroke="rgba(26,74,122,0.5)" stroke-width="2"/>
+  <polygon points="806,1086 818,1092 806,1098" fill="rgba(26,74,122,0.5)"/>
+
+  <!-- Step 06 -->
+  <rect x="820" y="1042" width="320" height="100" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(26,74,122,0.5)" stroke-width="1"/>
+  <rect x="820" y="1042" width="50" height="100" rx="3" fill="rgba(26,74,122,0.3)"/>
+  <text x="845" y="1097" font-family="monospace" font-size="18" font-weight="bold" fill="#6aacee" text-anchor="middle">06</text>
+  <text x="882" y="1070" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="white">Monitoramento e Ciclo de Vida</text>
+  <text x="882" y="1088" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">Alertas de qualidade,</text>
+  <text x="882" y="1105" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">freshness, retenção e</text>
+  <text x="882" y="1122" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)">testes automatizados.</text>
+
+  <!-- ─── SECTION 4: SCHEMA DESIGN ─── -->
+  <rect x="60" y="1164" width="3" height="24" fill="#c8922a"/>
+  <text x="74" y="1182" font-family="monospace" font-size="11" fill="#c8922a" letter-spacing="3">ABORDAGENS DE SCHEMA</text>
+
+  <!-- Schema on Read -->
+  <rect x="60" y="1198" width="516" height="130" rx="3" fill="rgba(200,146,42,0.08)" stroke="rgba(200,146,42,0.25)" stroke-width="1"/>
+  <rect x="60" y="1198" width="516" height="36" rx="3" fill="rgba(200,146,42,0.2)"/>
+  <text x="318" y="1221" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#c8922a" text-anchor="middle">SCHEMA-ON-READ</text>
+  <text x="80" y="1256" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Ingestão rápida sem transformações</text>
+  <text x="80" y="1276" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Suporte a fontes heterogêneas</text>
+  <text x="80" y="1296" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Reprocessamento com novo schema possível</text>
+  <text x="80" y="1316" font-family="monospace" font-size="10" fill="rgba(200,146,42,0.7)" letter-spacing="1">USO: CAMADA RAW / BRONZE</text>
+
+  <!-- Schema on Write -->
+  <rect x="624" y="1198" width="516" height="130" rx="3" fill="rgba(26,74,122,0.15)" stroke="rgba(26,74,122,0.4)" stroke-width="1"/>
+  <rect x="624" y="1198" width="516" height="36" rx="3" fill="rgba(26,74,122,0.4)"/>
+  <text x="882" y="1221" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#6aacee" text-anchor="middle">SCHEMA-ON-WRITE</text>
+  <text x="644" y="1256" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Qualidade garantida na entrada</text>
+  <text x="644" y="1276" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Queries mais rápidas (sem overhead)</text>
+  <text x="644" y="1296" font-family="Georgia, serif" font-size="12" fill="rgba(255,255,255,0.7)">✓  Integração direta com BI tools</text>
+  <text x="644" y="1316" font-family="monospace" font-size="10" fill="rgba(106,172,238,0.7)" letter-spacing="1">USO: CAMADA SILVER / GOLD</text>
+
+  <!-- Formatos -->
+  <rect x="60" y="1346" width="330" height="80" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="225" y="1370" font-family="monospace" font-size="11" fill="#c8922a" text-anchor="middle" letter-spacing="1">PARQUET</text>
+  <text x="225" y="1390" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">Colunar · Compressão · Analytics</text>
+  <text x="225" y="1408" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">Padrão para Silver e Gold</text>
+
+  <rect x="435" y="1346" width="330" height="80" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="600" y="1370" font-family="monospace" font-size="11" fill="#c8922a" text-anchor="middle" letter-spacing="1">DELTA LAKE</text>
+  <text x="600" y="1390" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">ACID + Time Travel + Schema Enforcement</text>
+  <text x="600" y="1408" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">Padrão Lakehouse · Databricks / Spark</text>
+
+  <rect x="810" y="1346" width="330" height="80" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="975" y="1370" font-family="monospace" font-size="11" fill="#c8922a" text-anchor="middle" letter-spacing="1">AVRO</text>
+  <text x="975" y="1390" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">Row-based · Schema embutido</text>
+  <text x="975" y="1408" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.6)" text-anchor="middle">Streaming · Kafka · Schema Registry</text>
+
+  <!-- ─── SECTION 5: BOAS PRÁTICAS ─── -->
+  <rect x="60" y="1446" width="3" height="24" fill="#c8922a"/>
+  <text x="74" y="1464" font-family="monospace" font-size="11" fill="#c8922a" letter-spacing="3">BOAS PRÁTICAS ESSENCIAIS</text>
+
+  <!-- Practices 2x4 grid -->
+  <!-- Row 1 -->
+  <rect x="60" y="1480" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="80" y="1504" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">🔒 Imutabilidade Raw</text>
+  <text x="80" y="1522" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Nunca modifique dados na</text>
+  <text x="80" y="1538" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">camada Raw. Append-only.</text>
+
+  <rect x="325" y="1480" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="345" y="1504" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">🗂️ Particionamento Certo</text>
+  <text x="345" y="1522" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Partições ≥ 128 MB. Evite</text>
+  <text x="345" y="1538" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">small files. OPTIMIZE.</text>
+
+  <rect x="590" y="1480" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="610" y="1504" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">✅ Testes de Qualidade</text>
+  <text x="610" y="1522" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Checks em todo pipeline.</text>
+  <text x="610" y="1538" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">dbt tests · Great Expectations.</text>
+
+  <rect x="855" y="1480" width="285" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="875" y="1504" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">📋 Catálogo Obrigatório</text>
+  <text x="875" y="1522" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Todo dataset com owner,</text>
+  <text x="875" y="1538" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">descrição e data de update.</text>
+
+  <!-- Row 2 -->
+  <rect x="60" y="1558" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="80" y="1582" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">🔄 Idempotência</text>
+  <text x="80" y="1600" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Re-execute sem duplicatas.</text>
+  <text x="80" y="1616" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Merge/upsert incremental.</text>
+
+  <rect x="325" y="1558" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="345" y="1582" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">🔐 RBAC por Zona</text>
+  <text x="345" y="1600" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Raw: engenheiros. Silver:</text>
+  <text x="345" y="1616" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">analistas. Gold: todos.</text>
+
+  <rect x="590" y="1558" width="255" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="610" y="1582" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">📦 Versionamento</text>
+  <text x="610" y="1600" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Schemas versionados.</text>
+  <text x="610" y="1616" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Schema Registry. Deprecação.</text>
+
+  <rect x="855" y="1558" width="285" height="70" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(200,146,42,0.2)" stroke-width="1"/>
+  <text x="875" y="1582" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="white">💰 Gestão de Custo</text>
+  <text x="875" y="1600" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Hot/Warm/Cold storage.</text>
+  <text x="875" y="1616" font-family="Georgia, serif" font-size="11" fill="rgba(255,255,255,0.55)">Compressão (Snappy, ZSTD).</text>
+
+  <!-- ─── FERRAMENTAS STRIP ─── -->
+  <rect x="0" y="1644" width="1200" height="80" fill="rgba(200,146,42,0.08)" />
+  <rect x="0" y="1644" width="1200" height="1" fill="rgba(200,146,42,0.3)"/>
+  <text x="60" y="1668" font-family="monospace" font-size="9" fill="#c8922a" letter-spacing="3">STACK RECOMENDADO</text>
+  <text x="60" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">Airflow</text>
+  <text x="148" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="164" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">Apache Spark</text>
+  <text x="296" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="312" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">dbt</text>
+  <text x="352" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="368" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">Delta Lake</text>
+  <text x="480" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="496" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">AWS Glue / Hive Metastore</text>
+  <text x="710" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="726" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">Great Expectations</text>
+  <text x="906" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="922" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">DataHub</text>
+  <text x="1012" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.3)">·</text>
+  <text x="1028" y="1696" font-family="Georgia, serif" font-size="13" fill="rgba(255,255,255,0.6)">Trino / DuckDB</text>
+
+  <!-- ─── FOOTER ─── -->
+  <rect x="0" y="1728" width="1200" height="72" fill="rgba(0,0,0,0.5)"/>
+  <rect x="0" y="1728" width="1200" height="1" fill="rgba(200,146,42,0.2)"/>
+  <text x="60" y="1768" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#c8922a" opacity="0.6">DATA LAKE DESIGN</text>
+  <text x="1140" y="1762" font-family="monospace" font-size="10" fill="rgba(255,255,255,0.2)" text-anchor="end" letter-spacing="2">Data Engineering · Big Data · Analytics</text>
+  <text x="1140" y="1782" font-family="monospace" font-size="10" fill="rgba(255,255,255,0.15)" text-anchor="end">Arquitetura de Dados · 2026</text>
+  <text x="1140" y="1800" font-family="monospace" font-size="11" fill="rgba(200,146,42,0.55)" text-anchor="end" letter-spacing="1">Rafael Rodrigues dos Santos</text>
+</svg>

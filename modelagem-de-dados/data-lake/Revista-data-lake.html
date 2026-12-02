@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATA LAKE — Revista de Arquitetura de Dados</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --accent: #1a4a7a;
+    --gold: #c8922a;
+    --rust: #b84a2e;
+    --muted: #6b6560;
+    --light: #e8e3d8;
+    --white: #fafaf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── CAPA ─────────────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,.04) 60px);
+    pointer-events: none;
+  }
+
+  .cover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 56px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: rgba(255,255,255,.4);
+    text-transform: uppercase;
+  }
+
+  .cover-issue {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: rgba(255,255,255,.3);
+  }
+
+  .cover-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 56px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 12px;
+    margin-bottom: 36px;
+    width: fit-content;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 9vw, 130px);
+    font-weight: 900;
+    line-height: .9;
+    color: var(--white);
+    letter-spacing: -.02em;
+    margin-bottom: 8px;
+  }
+
+  .cover-title span { color: var(--gold); font-style: italic; }
+
+  .cover-subtitle-block {
+    margin-top: 36px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: rgba(255,255,255,.7);
+    max-width: 480px;
+    flex: 1;
+  }
+
+  .cover-toc {
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .cover-toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .3em;
+    color: rgba(255,255,255,.3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .cover-toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cover-toc-item span { color: rgba(255,255,255,.25); font-family: 'DM Mono', monospace; font-size: 10px; }
+
+  .cover-footer {
+    padding: 28px 56px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: rgba(255,255,255,.2);
+  }
+
+  .cover-bar {
+    display: flex;
+    gap: 4px;
+  }
+
+  .cover-bar span {
+    display: block;
+    width: 32px;
+    height: 6px;
+    background: var(--gold);
+    opacity: .6;
+  }
+  .cover-bar span:nth-child(2) { opacity: .3; }
+  .cover-bar span:nth-child(3) { opacity: .15; }
+
+  /* ── DIVISÓRIA ───────────────────────────────── */
+  .chapter-divider {
+    background: var(--accent);
+    color: var(--white);
+    padding: 80px 56px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-divider::after {
+    content: attr(data-num);
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(255,255,255,.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .chapter-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .3em;
+    color: rgba(255,255,255,.4);
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .chapter-title-block { flex: 1; }
+
+  .chapter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .chapter-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* ── ARTIGO / PÁGINAS ────────────────────────── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 56px;
+  }
+
+  .page-wide {
+    max-width: 100%;
+    padding: 72px 56px;
+    background: var(--white);
+  }
+
+  /* Intro pull-quote */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .drop-cap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 96px;
+    font-weight: 900;
+    float: left;
+    line-height: .8;
+    margin-right: 12px;
+    margin-top: 8px;
+    color: var(--accent);
+  }
+
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1.5;
+    margin: 32px 0;
+  }
+
+  .body-text {
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: #2a2520;
+    margin-bottom: 20px;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────── */
+  .sidebar-box {
+    background: var(--ink);
+    color: var(--white);
+    padding: 28px;
+    margin: 24px 0;
+  }
+
+  .sidebar-box h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-box p, .sidebar-box li {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255,255,255,.75);
+    margin-bottom: 8px;
+  }
+
+  .sidebar-box ul { padding-left: 16px; }
+
+  /* ── CAMADAS VISUAL ──────────────────────────── */
+  .layers-visual {
+    margin: 48px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .layer-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid var(--light);
+  }
+
+  .layer-label {
+    background: var(--ink);
+    color: var(--white);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  .layer-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .layer-content {
+    padding: 20px 32px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .layer-tag {
+    background: var(--cream);
+    border: 1px solid var(--light);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    color: var(--accent);
+    letter-spacing: .05em;
+  }
+
+  .layer-desc {
+    font-size: 13px;
+    color: var(--muted);
+    flex-basis: 100%;
+  }
+
+  /* ── 3 ZONAS TABLE ───────────────────────────── */
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink);
+    margin: 48px 0;
+    border: 1px solid var(--ink);
+  }
+
+  .zone-cell {
+    background: var(--white);
+    padding: 32px 28px;
+  }
+
+  .zone-cell.dark { background: var(--ink); color: var(--white); }
+  .zone-cell.accent { background: var(--accent); color: var(--white); }
+
+  .zone-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .3em;
+    margin-bottom: 12px;
+    opacity: .4;
+  }
+
+  .zone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+
+  .zone-cell:not(.dark):not(.accent) .zone-name { color: var(--accent); }
+
+  .zone-eng {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    opacity: .5;
+    margin-bottom: 16px;
+  }
+
+  .zone-body {
+    font-size: 13px;
+    line-height: 1.65;
+    opacity: .8;
+  }
+
+  .zone-list {
+    margin-top: 14px;
+    padding-left: 14px;
+  }
+
+  .zone-list li { font-size: 12px; margin-bottom: 6px; opacity: .7; }
+
+  /* ── SCHEMAS ─────────────────────────────────── */
+  .schema-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--ink);
+    margin: 48px 0;
+  }
+
+  .schema-col { background: var(--cream); padding: 36px 32px; }
+  .schema-col.right { background: var(--white); }
+
+  .schema-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .schema-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .schema-pros, .schema-cons {
+    margin-top: 20px;
+  }
+
+  .schema-pros h5, .schema-cons h5 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--rust);
+  }
+
+  .schema-pros h5 { color: #2a7a3a; }
+
+  .schema-pros li, .schema-cons li {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .schema-pros li::before { content: '+'; position: absolute; left: 0; color: #2a7a3a; font-weight: 700; }
+  .schema-cons li::before { content: '−'; position: absolute; left: 0; color: var(--rust); font-weight: 700; }
+
+  /* ── PIPELINE STEPS ──────────────────────────── */
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 48px 0;
+  }
+
+  .pipeline-step {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 0;
+    align-items: stretch;
+    background: var(--cream);
+    border-left: 4px solid var(--light);
+    transition: border-color .2s;
+  }
+
+  .pipeline-step:hover { border-left-color: var(--gold); }
+
+  .step-num {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-body { padding: 24px 28px; }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .step-text { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+
+  .step-badge {
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+  }
+
+  .step-badge span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+  }
+
+  /* ── FERRAMENTAS ─────────────────────────────── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--ink);
+    margin: 48px 0;
+  }
+
+  .tool-card {
+    background: var(--white);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tool-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .tool-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .tool-desc { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+  /* ── BOAS PRÁTICAS ───────────────────────────── */
+  .practices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--ink);
+    margin: 48px 0;
+  }
+
+  .practice-item {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+  }
+
+  .practice-icon {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--gold);
+  }
+
+  .practice-body { padding: 20px 28px; }
+
+  .practice-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .practice-text { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  /* ── COLOFÃO ─────────────────────────────────── */
+  .colophon {
+    background: var(--ink);
+    color: rgba(255,255,255,.45);
+    padding: 48px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .colophon-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: .7;
+    margin-bottom: 8px;
+  }
+
+  .colophon-text { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; line-height: 1.8; }
+
+  /* ── HEADING STYLES ──────────────────────────── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 36px 0 16px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .rule { border: none; border-top: 1px solid var(--light); margin: 40px 0; }
+
+  .highlight-box {
+    background: var(--accent);
+    color: var(--white);
+    padding: 32px 36px;
+    margin: 32px 0;
+  }
+
+  .highlight-box p { color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+  .highlight-box strong { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .intro-grid, .zones-grid, .schema-compare, .tools-grid { grid-template-columns: 1fr; }
+    .cover-subtitle-block { flex-direction: column; gap: 24px; }
+    .page { padding: 48px 24px; }
+    .cover-body, .cover-header, .cover-footer { padding-left: 24px; padding-right: 24px; }
+    .cover-title { font-size: 56px; }
+    .chapter-divider { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════ CAPA -->
+<section class="cover">
+  <header class="cover-header">
+    <div class="cover-logo">Data Architecture Review &nbsp;/&nbsp; Edição Especial</div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+      <div class="cover-issue">Vol. 01 &nbsp;·&nbsp; 2026</div>
+      <div class="cover-logo">Rafael Rodrigues dos Santos</div>
+    </div>
+  </header>
+
+  <div class="cover-body">
+    <div style="display:flex;align-items:flex-start;gap:48px">
+      <div style="flex:1">
+        <div class="cover-tag">Guia Definitivo</div>
+        <h1 class="cover-title">DATA<br><span>LAKE</span><br>DESIGN</h1>
+      </div>
+      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:8px">
+        <div style="width:140px;height:140px;border-radius:50%;overflow:hidden;border:3px solid #c8922a;box-shadow:0 0 0 6px rgba(200,146,42,0.15)">
+          <img src="data:image/jpeg;base64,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" alt="Rafael Rodrigues dos Santos" style="width:100%;height:100%;object-fit:cover;object-position:center top"/>
+        </div>
+
+      </div>
+    </div>
+    </div>
+    <div class="cover-subtitle-block">
+      <p class="cover-subtitle">Como realizar a modelagem de dados para um Data Lake — da ingestão bruta à entrega analítica.</p>
+      <div class="cover-toc">
+        <div class="cover-toc-label">Neste número</div>
+        <div class="cover-toc-item">O que é um Data Lake <span>01</span></div>
+        <div class="cover-toc-item">Zonas de armazenamento <span>02</span></div>
+        <div class="cover-toc-item">Schemas e formatos <span>03</span></div>
+        <div class="cover-toc-item">Pipeline de modelagem <span>04</span></div>
+        <div class="cover-toc-item">Ferramentas e stack <span>05</span></div>
+        <div class="cover-toc-item">Boas práticas <span>06</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cover-footer">
+    <div class="cover-footer-text">Data Engineering · Big Data · Analytics · Cloud Architecture</div>
+    <div class="cover-bar"><span></span><span></span><span></span></div>
+  </footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════ CAP 01 -->
+<div class="chapter-divider" data-num="01">
+  <div class="chapter-number">Capítulo 01</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Fundamentos</div>
+    <h2 class="chapter-heading" style="color:white">O que é um Data Lake e por que modelar?</h2>
+  </div>
+</div>
+
+<div class="page">
+  <div class="intro-grid">
+    <div>
+      <p class="body-text drop-cap">Um <strong>Data Lake</strong> é um repositório centralizado que armazena dados em seu formato nativo — estruturados, semiestruturados e não estruturados — em escala praticamente ilimitada. Diferente de um Data Warehouse, ele não exige schema na escrita (<em>schema-on-write</em>), mas isso não significa ausência de modelagem.</p>
+      <p class="body-text">A modelagem de dados para um Data Lake define como os dados serão organizados, catalogados, particionados e evoluídos ao longo do tempo. Sem ela, o repositório se torna um <em>Data Swamp</em>: dados inacessíveis, sem contexto e sem confiança.</p>
+      <p class="body-text">A modelagem abrange decisões sobre zonas de armazenamento, formatos de arquivo, estratégias de particionamento, governança de schema e ciclo de vida dos dados.</p>
+    </div>
+    <div>
+      <div class="pull-quote">"Um Data Lake sem modelagem é apenas um depósito de bytes — dados entram, nunca saem com propósito."</div>
+      <div class="sidebar-box">
+        <h4>Data Lake vs. Data Warehouse</h4>
+        <ul>
+          <li><strong>Schema:</strong> on-read (Lake) vs. on-write (Warehouse)</li>
+          <li><strong>Dados:</strong> brutos + processados vs. apenas estruturados</li>
+          <li><strong>Custo:</strong> armazenamento barato, consulta cara vs. inverso</li>
+          <li><strong>Usuários:</strong> cientistas + engenheiros vs. analistas de negócio</li>
+          <li><strong>Velocidade de ingestão:</strong> alta vs. controlada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Camadas visuais -->
+<div class="page-wide">
+  <div style="max-width:1100px;margin:0 auto">
+    <span class="section-label">Arquitetura em camadas</span>
+    <h2>A Anatomia de um Data Lake</h2>
+    <p class="body-text" style="max-width:680px;margin-bottom:0">A arquitetura de um Data Lake é organizada em camadas funcionais que representam o grau de refinamento dos dados — do bruto ao consumível.</p>
+  </div>
+
+  <div class="layers-visual" style="max-width:1100px;margin:32px auto 0">
+    <div class="layer-row">
+      <div class="layer-label"><span>Fontes</span></div>
+      <div class="layer-content">
+        <div class="layer-tag">Bancos relacionais</div>
+        <div class="layer-tag">APIs / Streams</div>
+        <div class="layer-tag">IoT / Logs</div>
+        <div class="layer-tag">Arquivos flat</div>
+        <div class="layer-tag">SaaS / ERP / CRM</div>
+        <div class="layer-desc">Origens diversas — estruturadas, semiestruturadas (JSON, XML) e não estruturadas (imagem, áudio, texto livre).</div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label"><span>Raw / Bronze</span></div>
+      <div class="layer-content">
+        <div class="layer-tag">Dados brutos</div>
+        <div class="layer-tag">Imutável</div>
+        <div class="layer-tag">Particionado por data</div>
+        <div class="layer-tag">Schema mínimo</div>
+        <div class="layer-desc">Ingestão fiel à fonte. Nenhum dado é alterado. Serve como "golden copy" para reprocessamento.</div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label"><span>Trusted / Silver</span></div>
+      <div class="layer-content">
+        <div class="layer-tag">Limpeza e validação</div>
+        <div class="layer-tag">Deduplicação</div>
+        <div class="layer-tag">Schema explícito</div>
+        <div class="layer-tag">Formato colunar</div>
+        <div class="layer-desc">Dados limpos, validados e padronizados. Aplicação de regras de qualidade e tipagem correta.</div>
+      </div>
+    </div>
+    <div class="layer-row">
+      <div class="layer-label"><span>Curated / Gold</span></div>
+      <div class="layer-content">
+        <div class="layer-tag">Modelos analíticos</div>
+        <div class="layer-tag">Agregações</div>
+        <div class="layer-tag">Star Schema / OBT</div>
+        <div class="layer-tag">Pronto para BI</div>
+        <div class="layer-desc">Dados prontos para consumo: dashboards, relatórios, ML features, APIs analíticas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ CAP 02 -->
+<div class="chapter-divider" data-num="02">
+  <div class="chapter-number">Capítulo 02</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Organização</div>
+    <h2 class="chapter-heading" style="color:white">Zonas de Armazenamento e Particionamento</h2>
+  </div>
+</div>
+
+<div class="page">
+  <span class="section-label">As três zonas fundamentais</span>
+  <h2>Raw · Trusted · Curated</h2>
+  <p class="body-text">A divisão em zonas é a decisão arquitetural mais importante na modelagem de um Data Lake. Cada zona tem propósito, responsáveis e contratos de qualidade distintos.</p>
+
+  <div class="zones-grid">
+    <div class="zone-cell dark">
+      <div class="zone-num">ZONA 01</div>
+      <div class="zone-name">Raw</div>
+      <div class="zone-eng">Bronze Layer</div>
+      <div class="zone-body">
+        Dados exatamente como chegaram da fonte. Imutável — nunca modifique dados aqui. É o ponto de partida para todo reprocessamento.
+        <ul class="zone-list">
+          <li>Particionado por ano/mês/dia/hora</li>
+          <li>Formato original (JSON, CSV, Avro…)</li>
+          <li>Retenção longa (7+ anos)</li>
+          <li>Acesso restrito a engenheiros</li>
+        </ul>
+      </div>
+    </div>
+    <div class="zone-cell accent">
+      <div class="zone-num">ZONA 02</div>
+      <div class="zone-name">Trusted</div>
+      <div class="zone-eng">Silver Layer</div>
+      <div class="zone-body">
+        Dados validados e padronizados. Schema explícito e versionado. Qualidade garantida por Data Quality checks automatizados.
+        <ul class="zone-list">
+          <li>Formato Parquet ou Delta Lake</li>
+          <li>Tipagem correta e deduplicação</li>
+          <li>Catalogado no Metastore</li>
+          <li>Acesso a engenheiros e analistas sênior</li>
+        </ul>
+      </div>
+    </div>
+    <div class="zone-cell">
+      <div class="zone-num">ZONA 03</div>
+      <div class="zone-name">Curated</div>
+      <div class="zone-eng">Gold Layer</div>
+      <div class="zone-body">
+        Dados orientados ao negócio. Modelagem dimensional ou OBT aplicada. Consumível diretamente por ferramentas de BI e ML.
+        <ul class="zone-list">
+          <li>Star Schema ou Wide Table</li>
+          <li>Métricas pré-calculadas</li>
+          <li>SLA de atualização definido</li>
+          <li>Acesso amplo: analistas, gestores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Estratégias de Particionamento</h3>
+  <p class="body-text">O particionamento é a forma mais eficaz de reduzir o volume de dados lido nas consultas — o maior custo em ambientes distribuídos.</p>
+
+  <div class="highlight-box">
+    <p><strong>Particionamento por data:</strong> a estratégia mais comum. Use <code style="background:rgba(255,255,255,.1);padding:2px 6px">ano=2024/mes=07/dia=15</code> para facilitar consultas por período.</p>
+    <p><strong>Particionamento por entidade:</strong> combine data + entidade de negócio (ex.: <code style="background:rgba(255,255,255,.1);padding:2px 6px">pais=BR/categoria=vendas</code>) em tabelas de alta cardinalidade.</p>
+    <p><strong>Evite over-partitioning:</strong> partições com menos de 128 MB geram pequenos arquivos (<em>small files problem</em>), prejudicando performance. Use compactação periódica (VACUUM / OPTIMIZE).</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ CAP 03 -->
+<div class="chapter-divider" data-num="03">
+  <div class="chapter-number">Capítulo 03</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Schema Design</div>
+    <h2 class="chapter-heading" style="color:white">Abordagens de Modelagem e Formatos</h2>
+  </div>
+</div>
+
+<div class="page">
+  <span class="section-label">Schema-on-read vs. Schema-on-write</span>
+  <h2>Escolhendo a Estratégia Certa</h2>
+
+  <div class="schema-compare">
+    <div class="schema-col">
+      <div class="schema-title">Schema-on-Read</div>
+      <div class="schema-sub">Flexibilidade Máxima</div>
+      <p class="body-text" style="font-size:13.5px">O schema é aplicado apenas no momento da leitura/consulta. Os dados são armazenados no formato nativo e a interpretação é feita pela ferramenta de consulta.</p>
+      <p class="body-text" style="font-size:13.5px">Ideal para a camada Raw, onde a velocidade de ingestão e a fidelidade à fonte são prioritárias.</p>
+      <ul class="schema-pros" style="list-style:none">
+        <h5>Vantagens</h5>
+        <li>Ingestão rápida sem transformações</li>
+        <li>Suporte a fontes heterogêneas</li>
+        <li>Reprocessamento com novo schema possível</li>
+      </ul>
+      <ul class="schema-cons" style="list-style:none;margin-top:16px">
+        <h5>Limitações</h5>
+        <li>Qualidade de dados não garantida na entrada</li>
+        <li>Overhead de interpretação em cada query</li>
+        <li>Risco de "Data Swamp" sem governança</li>
+      </ul>
+    </div>
+    <div class="schema-col right">
+      <div class="schema-title">Schema-on-Write</div>
+      <div class="schema-sub">Qualidade Garantida</div>
+      <p class="body-text" style="font-size:13.5px">O schema é aplicado e validado antes do armazenamento. Dados não conformes são rejeitados ou direcionados a uma fila de erros (dead letter queue).</p>
+      <p class="body-text" style="font-size:13.5px">Recomendado para as camadas Trusted e Curated, onde confiança e performance são essenciais.</p>
+      <ul class="schema-pros" style="list-style:none">
+        <h5>Vantagens</h5>
+        <li>Qualidade garantida na escrita</li>
+        <li>Queries mais rápidas (sem overhead)</li>
+        <li>Integração direta com BI tools</li>
+      </ul>
+      <ul class="schema-cons" style="list-style:none;margin-top:16px">
+        <h5>Limitações</h5>
+        <li>Menor flexibilidade para mudanças de schema</li>
+        <li>Pipeline mais complexo na ingestão</li>
+        <li>Necessita evolução de schema cuidadosa</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Formatos de Arquivo Recomendados</h3>
+  <div class="tools-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="tool-card">
+      <div class="tool-category">Colunar · Analítico</div>
+      <div class="tool-name">Parquet</div>
+      <div class="tool-desc">Formato colunar open-source ideal para cargas analíticas. Compressão excelente, leitura seletiva de colunas e suporte nativo em Spark, Athena, BigQuery e DuckDB.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">ACID · Versionado</div>
+      <div class="tool-name">Delta Lake</div>
+      <div class="tool-desc">Parquet + transaction log. Garante ACID, time travel, schema enforcement e evolução controlada. Padrão para arquiteturas Lakehouse com Databricks e Apache Spark.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Row · Streaming</div>
+      <div class="tool-name">Avro</div>
+      <div class="tool-desc">Formato baseado em linhas com schema embutido (JSON). Excelente para ingestão via Kafka e streaming. Schema Registry garante evolução compatível entre produtores e consumidores.</div>
+    </div>
+  </div>
+
+  <div class="sidebar-box" style="margin-top:0">
+    <h4>Evolução de Schema — Regras de Ouro</h4>
+    <ul>
+      <li><strong>Adição de colunas:</strong> sempre compatível com versões anteriores — adicione campos opcionais (nullable).</li>
+      <li><strong>Renomeação / remoção:</strong> operação destrutiva — exige versionamento explícito (v1, v2) e período de deprecação.</li>
+      <li><strong>Mudança de tipo:</strong> evite. Se necessário, crie coluna nova e deprece a antiga gradualmente.</li>
+      <li><strong>Schema Registry:</strong> use ferramentas como Glue Schema Registry ou Confluent para registrar e validar schemas automaticamente.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ CAP 04 -->
+<div class="chapter-divider" data-num="04">
+  <div class="chapter-number">Capítulo 04</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Processo</div>
+    <h2 class="chapter-heading" style="color:white">Pipeline de Modelagem — Passo a Passo</h2>
+  </div>
+</div>
+
+<div class="page">
+  <span class="section-label">Do requisito ao dado consumível</span>
+  <h2>As 6 Etapas da Modelagem</h2>
+  <p class="body-text" style="margin-bottom:32px">A modelagem de dados para um Data Lake não é um evento único — é um processo iterativo que começa nos requisitos de negócio e termina (temporariamente) em dados confiáveis e acessíveis.</p>
+
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Levantamento de Requisitos e Fontes</div>
+        <div class="step-text">Mapeie todos os sistemas de origem, formatos, volumes, frequência de atualização e casos de uso analítico. Identifique stakeholders e defina SLAs de entrega de dados. Documente o Data Dictionary com domínios de negócio.</div>
+      </div>
+      <div class="step-badge"><span>Discovery</span></div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Ingestão e Design da Zona Raw</div>
+        <div class="step-text">Defina conectores de ingestão (batch ou streaming), estrutura de diretórios e política de particionamento. Implemente a estratégia de landing com metadados de chegada (timestamp, origem, tamanho). Garanta idempotência no reprocessamento.</div>
+      </div>
+      <div class="step-badge"><span>Raw Layer</span></div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Qualidade, Limpeza e Padronização</div>
+        <div class="step-text">Aplique regras de Data Quality (completude, unicidade, validade, consistência, pontualidade). Trate valores nulos, tipos incorretos e registros duplicados. Padronize nomenclaturas e unidades de medida. Direcione dados inválidos para dead letter queues.</div>
+      </div>
+      <div class="step-badge"><span>Silver Layer</span></div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Modelagem Dimensional (Gold)</div>
+        <div class="step-text">Escolha o modelo analítico adequado: Star Schema (fato + dimensões) para relatórios OLAP tradicionais, ou One Big Table (OBT) para simplicidade em engines modernas como BigQuery e DuckDB. Defina granularidade da tabela fato e hierarquias nas dimensões.</div>
+      </div>
+      <div class="step-badge"><span>Gold Layer</span></div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">Catalogação e Governança</div>
+        <div class="step-text">Registre todos os datasets no catálogo de dados (AWS Glue, Apache Atlas, DataHub). Defina owners, classificação de sensibilidade (PII, confidencial, público) e políticas de acesso. Implemente column-level lineage para rastreabilidade completa.</div>
+      </div>
+      <div class="step-badge"><span>Governance</span></div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <div class="step-title">Monitoramento e Ciclo de Vida</div>
+        <div class="step-text">Configure alertas de qualidade, freshness e volume. Defina políticas de retenção e arquivamento (hot/warm/cold storage). Implemente testes automatizados com dbt tests ou Great Expectations. Revise periodicamente com os consumidores dos dados.</div>
+      </div>
+      <div class="step-badge"><span>Operations</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ CAP 05 -->
+<div class="chapter-divider" data-num="05">
+  <div class="chapter-number">Capítulo 05</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Stack Tecnológico</div>
+    <h2 class="chapter-heading" style="color:white">Ferramentas para Modelagem de Data Lakes</h2>
+  </div>
+</div>
+
+<div class="page">
+  <span class="section-label">Ecossistema de ferramentas</span>
+  <h2>Da Ingestão ao Consumo</h2>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-category">Orquestração</div>
+      <div class="tool-name">Apache Airflow</div>
+      <div class="tool-desc">Orquestração de pipelines via DAGs Python. Amplo ecossistema de operadores e integração com todos os componentes do stack.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Processamento</div>
+      <div class="tool-name">Apache Spark</div>
+      <div class="tool-desc">Motor de processamento distribuído para transformações em larga escala. Suporte a Scala, Python (PySpark) e SQL. Integração nativa com Delta Lake.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Transformação · SQL</div>
+      <div class="tool-name">dbt</div>
+      <div class="tool-desc">Transformação baseada em SQL com versionamento, testes automatizados, documentação e lineage. Padrão de mercado para camada Silver → Gold.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Storage · ACID</div>
+      <div class="tool-name">Delta Lake</div>
+      <div class="tool-desc">Camada de armazenamento open-source sobre object stores. ACID transactions, time travel e schema enforcement para Data Lakehouses.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Catálogo</div>
+      <div class="tool-name">AWS Glue / Hive Metastore</div>
+      <div class="tool-desc">Registro centralizado de schemas e metadados. Permite que múltiplas engines (Athena, Spark, Presto) compartilhem a mesma definição de tabelas.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Qualidade de Dados</div>
+      <div class="tool-name">Great Expectations</div>
+      <div class="tool-desc">Framework open-source para validação declarativa de dados. Define "expectativas" verificáveis e gera documentação automática de qualidade.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Governança · Lineage</div>
+      <div class="tool-name">Apache Atlas / DataHub</div>
+      <div class="tool-desc">Catalogação e lineage de dados em nível enterprise. Rastreamento fim-a-fim de onde cada dado se origina e como é transformado.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-category">Query Engine</div>
+      <div class="tool-name">Trino / DuckDB</div>
+      <div class="tool-desc">Engines analíticas que consultam dados no Data Lake sem movimentação. Trino para clusters distribuídos; DuckDB para análise local de alto desempenho.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ CAP 06 -->
+<div class="chapter-divider" data-num="06">
+  <div class="chapter-number">Capítulo 06</div>
+  <div class="chapter-title-block">
+    <div class="chapter-label">Excelência Operacional</div>
+    <h2 class="chapter-heading" style="color:white">Boas Práticas e Armadilhas a Evitar</h2>
+  </div>
+</div>
+
+<div class="page">
+  <span class="section-label">Recomendações essenciais</span>
+  <h2>12 Práticas para um Data Lake Saudável</h2>
+
+  <div class="practices-list">
+    <div class="practice-item">
+      <div class="practice-icon">🔒</div>
+      <div class="practice-body">
+        <div class="practice-title">Imutabilidade na Raw Layer</div>
+        <div class="practice-text">Nunca modifique dados na zona Raw. Trate-a como um log append-only. Qualquer correção deve acontecer nas camadas superiores via transformação explícita.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">🗂️</div>
+      <div class="practice-body">
+        <div class="practice-title">Particionamento Inteligente</div>
+        <div class="practice-text">Particione pelos campos mais usados em filtros (data, região, entidade). Evite partições com menos de 128 MB — use OPTIMIZE/VACUUM periodicamente para compactar pequenos arquivos.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">📋</div>
+      <div class="practice-body">
+        <div class="practice-title">Catálogo e Documentação Obrigatórios</div>
+        <div class="practice-text">Todo dataset deve ter owner definido, descrição, exemplos de valores e data de última atualização no catálogo. Dados não documentados são efetivamente dados inexistentes para o negócio.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">✅</div>
+      <div class="practice-body">
+        <div class="practice-title">Testes de Qualidade em Todo Pipeline</div>
+        <div class="practice-text">Implemente checks automáticos de completude, unicidade e validade em cada estágio de transformação. Um pipeline sem testes é um pipeline que falha silenciosamente.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">🔄</div>
+      <div class="practice-body">
+        <div class="practice-title">Idempotência nos Pipelines</div>
+        <div class="practice-text">Pipelines devem poder ser re-executados sem criar duplicatas ou inconsistências. Use merge/upsert em vez de insert simples para processamento incremental.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">🔐</div>
+      <div class="practice-body">
+        <div class="practice-title">Controle de Acesso por Zona</div>
+        <div class="practice-text">Implemente RBAC (Role-Based Access Control) diferenciado: Raw acessível apenas a engenheiros, Silver a analistas sênior, Gold a toda a organização conforme necessidade de negócio.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">📦</div>
+      <div class="practice-body">
+        <div class="practice-title">Versionamento de Schemas</div>
+        <div class="practice-text">Mantenha histórico de todas as versões de schema. Use Schema Registry para evolução controlada. Nunca quebre contratos com consumidores sem período de deprecação explícito.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">⏱️</div>
+      <div class="practice-body">
+        <div class="practice-title">Definir SLAs de Frescor</div>
+        <div class="practice-text">Todo dataset da Gold deve ter um SLA de atualização acordado com os consumidores. Monitore <em>freshness</em> automaticamente e alerte quando dados estiverem atrasados.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">🌊</div>
+      <div class="practice-body">
+        <div class="practice-title">Evitar o Data Swamp</div>
+        <div class="practice-text">Revise trimestralmente datasets órfãos (sem owner, sem queries recentes). Arquive ou delete dados que não têm mais casos de uso identificados para reduzir custo e complexidade.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">📊</div>
+      <div class="practice-body">
+        <div class="practice-title">Lineage de Dados Completo</div>
+        <div class="practice-text">Rastreie a origem de cada campo em cada transformação. Lineage completo é essencial para debugging de incidentes, compliance regulatório e confiança dos usuários.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">💰</div>
+      <div class="practice-body">
+        <div class="practice-title">Gestão de Custo de Armazenamento</div>
+        <div class="practice-text">Implemente lifecycle policies: dados quentes no storage padrão, mornos em Infrequent Access e frios em Glacier/Archive. Compressão adequada (Snappy, ZSTD) reduz custos em 60–80%.</div>
+      </div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon">🚀</div>
+      <div class="practice-body">
+        <div class="practice-title">Design para Evolução, não para Perfeição</div>
+        <div class="practice-text">Um Data Lake é um organismo vivo. Comece pequeno com uma fonte crítica, valide o modelo com usuários reais e expanda iterativamente. Perfeccionismo na modelagem inicial atrasa valor ao negócio.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote" style="margin-top:48px">"A melhor modelagem de Data Lake é aquela que os analistas conseguem usar sem precisar perguntar ao engenheiro o que cada campo significa."</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ COLOFÃO -->
+<footer class="colophon">
+  <div>
+    <div class="colophon-brand">DATA LAKE DESIGN</div>
+    <div class="colophon-text">
+      Revista de Arquitetura de Dados · Volume 01 · Edição Especial 2026<br>
+      Guia Completo de Modelagem para Data Lakes Modernos
+    </div>
+  </div>
+  <div class="colophon-text" style="text-align:right">
+    Tópicos cobertos: Raw · Silver · Gold · Schema Design<br>
+    Particionamento · Governança · Ferramentas · Boas Práticas<br>
+    <br>
+    Arquitetura de Dados · Big Data · Analytics Engineering<br>
+    <br>
+    <strong style="color:var(--gold);font-size:13px;letter-spacing:.15em">Rafael Rodrigues dos Santos</strong>
+  </div>
+</footer>
+
+</body>
+</html>
